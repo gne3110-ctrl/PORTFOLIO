@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+
+<style id="webmakerstyle">
+/* Tùy chỉnh màu sắc & Font */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Biến màu sắc từ hình mẫu */
+:root {
+    --pink-pastel: #F29AAE;
+    --purple-light: #C47BE4;
+    --purple-dark: #7B32CA;
+    --deep-blue: #301CA0;
+}
+
+.name-highlight { color: var(--pink-pastel); }
+.accent-color { color: var(--purple-light); }
+
+/* Khung ảnh Oval nghệ thuật */
+.hero-shape {
+    width: 60%;
+    max-width: 420px;
+    aspect-ratio: 4/5;
+    background: linear-gradient(180deg, var(--pink-pastel) 0%, var(--purple-dark) 100%);
+    border-radius: 60% 40% 50% 50% / 60% 60% 40% 40%;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.hero-shape:hover {
+    border-radius: 50%;
+    transform: scale(1.02);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-luminosity: luminosity; /* Hiệu ứng ảnh trắng đen mờ ảo */
+    transition: 0.5s;
+}
+
+.profile-img:hover {
+    mix-blend-mode: normal;
+}
+
+/* Chữ nền ALEX mờ */
+.bg-text {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12rem;
+    font-weight: 900;
+    opacity: 0.05;
+    color: var(--deep-blue);
+    pointer-events: none;
+}
+
+/* Menu links */
+.nav-link {
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--pink-pastel);
+}
+
+/* Social Icons */
+.social-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    border-color: var(--purple-light);
+    color: var(--purple-light);
+    transform: translateY(-3px);
+}
+
+/* Button Hire Me */
+.btn-hire {
+    border: 2px solid #0f172a;
+    padding: 0.75rem 2.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: 0.3s;
+}
+
+.btn-hire:hover {
+    background-color: #0f172a;
+    color: white;
+}
+
+/* Cursor hiệu ứng gõ chữ */
+.typing-cursor::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+/* Skill Cards */
+.skill-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 2rem;
+    text-align: center;
+    border: 1px solid #f1f5f9;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px -12px rgba(196, 123, 228, 0.15);
+    border-color: var(--purple-light);
+}
+
+.skill-card i {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.skill-card h3 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Projects */
+.project-img-container {
+    position: relative;
+    border-radius: 2.5rem;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.project-img-container img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.project-item:hover img {
+    transform: scale(1.05);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(48, 28, 160, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.project-item:hover .project-overlay {
+    opacity: 1;
+}
+
+.view-btn {
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    color: var(--deep-blue);
+    transform: translateY(20px);
+    transition: 0.4s;
+}
+
+.project-item:hover .view-btn {
+    transform: translateY(0);
+}
+
+/* Services */
+.service-box {
+    padding: 3rem 0;
+    border-top: 1px solid #333;
+    transition: 0.3s;
+}
+
+.service-box:hover {
+    border-top-color: var(--pink-pastel);
+}
+
+.service-number {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--pink-pastel);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+/* Gradient bổ sung từ hình 1 */
+.bg-gradient-custom {
+    background: linear-gradient(135deg, var(--pink-pastel) 0%, var(--purple-light) 50%, var(--purple-dark) 100%);
+}
+
+/* Mobile Menu Style */
+.m-link {
+    color: #111;
+    transition: 0.3s;
+}
+.m-link:hover {
+    color: var(--pink-pastel);
+    transform: scale(1.1);
+}
+
+/* Hiệu ứng mượt cho các thẻ dự án */
+.project-item {
+    cursor: pointer;
+}
+
+.project-img-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0px solid rgba(255,255,255,0.2);
+    transition: 0.3s;
+    border-radius: 2.5rem;
+}
+
+.project-item:hover .project-img-container::after {
+    border-width: 15px;
+}
+
+/* Nút Hire Me nâng cao */
+.btn-hire {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-hire::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--purple-dark);
+    transition: 0.4s;
+    z-index: -1;
+}
+
+.btn-hire:hover::before {
+    left: 0;
+}
+
+/* Tối ưu hóa cho màn hình nhỏ */
+@media (max-width: 768px) {
+    .bg-text {
+        font-size: 6rem;
+    }
+    .hero-shape {
+        max-width: 300px;
+    }
+}
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0; /* Màu viền xám nhạt ban đầu */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b; /* Màu icon xám */
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon:hover {
+    /* Khi hover sẽ đổi sang màu tím sáng trong Palette */
+    border-color: #C47BE4; 
+    color: #C47BE4;
+    transform: translateY(-4px); /* Nhảy nhẹ lên trên */
+    box-shadow: 0 10px 15px -3px rgba(196, 123, 228, 0.2);
+}
+/* Hiệu ứng highlight mượt mà cho các từ khóa quan trọng */
+#about-text span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    cursor: default;
+}
+
+#about-text span:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+/* Container cho mỗi icon phần mềm */
+.software-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+/* Tên phần mềm hiện ra nhẹ nhàng khi hover */
+.software-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--purple-light);
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+}
+
+.software-icon:hover .software-name {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hiệu ứng rung nhẹ khi hover icon */
+.software-icon:hover img, 
+.software-icon:hover i, 
+.software-icon:hover div {
+    transform: scale(1.1);
+}
+
+.service-card {
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+    padding: 2px; /* Độ dày viền gradient */
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: inherit;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THEANH Portfolio | Minimalist Aesthetic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+
+    <nav class="navbar flex justify-between items-center px-8 md:px-20 py-8 fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md">
+        <div class="logo text-2xl font-bold tracking-tighter">T.Anh DESIGN</div>
+        <div class="hidden md:flex space-x-10 text-sm font-semibold uppercase tracking-widest text-slate-500">
+            <a href="#about" class="nav-link active">Về tôi</a>
+            <a href="#services" class="nav-link">Dịch vụ</a>
+            <a href="#skills" class="nav-link">Kỹ năng</a>
+            <a href="#projects" class="nav-link">Dự án</a>
+            <a href="#contact" class="nav-link">Kết nối</a>
+        </div>
+    </nav>
+
+    <main id="about" class="min-h-screen flex flex-col md:flex-row items-center px-8 md:px-20 gap-16 pt-20">
+        
+     
+        <div class="w-full md:w-1/2 flex justify-center relative order-2 md:order-1">
+            <div class="hero-shape shadow-2xl">
+                <img src="https://i.pinimg.com/736x/5f/84/f7/5f84f79e72f34d01f583aacef3330ccb.jpg" 
+                     alt="Alex Portrait" class="profile-img shadow-inner">
+            </div>
+            <div class="bg-text">ANH</div>
+        </div>
+
+        <div class="w-full md:w-1/2 space-y-8 order-1 md:order-2">
+            <div class="space-y-2">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Hi, It's <span class="name-highlight">Thế Anh</span></h2>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight">
+                    I'm a <span id="typing-text" class="accent-color typing-cursor"></span>
+                </h1>
+            </div>
+
+            <p id="about-text" class="text-slate-500 text-lg leading-relaxed max-w-xl opacity-0 translate-y-10 transition-all duration-1000 ease-out">
+    Tôi là một người làm Marketing thuộc thế hệ trẻ, hiện là sinh viên năm 2 ngành Thiết kế Đồ họa tại HNIVC với tư duy kết hợp giữa kỹ thuật và nghệ thuật. Không chỉ dừng lại ở việc sử dụng thành thạo các công cụ thiết kế chuyên sâu như <span class="text-pink-400 font-semibold">Illustrator, Photoshop</span> và ngôn ngữ <span class="text-purple-500 font-semibold">Python</span>, tôi còn sở hữu kinh nghiệm thực chiến qua các dự án Freelance Online. Với thế mạnh về sự linh hoạt trong giải quyết vấn đề và khả năng lắng nghe thấu đáo, tôi luôn đặt ra những mục tiêu đột phá như xây dựng cộng đồng hàng trăm nghìn người theo dõi trên TikTok và YouTube. Đằng sau một cá nhân làm việc kỷ luật là một tâm hồn yêu thích sự tỉ mỉ, được nuôi dưỡng qua sở thích nấu ăn và làm đồ thủ công, giúp tôi luôn kiên nhẫn và tinh tế trong từng sản phẩm mình tạo ra.
+</p>
+
+           <div class="flex space-x-4">
+    <a href="#" class="social-icon">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
+    
+    <a href="#" class="social-icon">
+        <i class="fa-brands fa-github"></i>
+    </a>
+
+    <a href="#" class="social-icon">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+
+    <a href="#" class="social-icon">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+</div>
+
+            <div class="pt-4">
+                <button class="btn-hire">Hire me</button>
+            </div>
+        </div>
+    </main>
+ <section id="skills" class="py-24 px-8 md:px-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16 text-center uppercase tracking-widest">Kỹ năng <span class="accent-color">&</span> Công cụ</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="skill-card">
+                    <i class="fab fa-html5 text-orange-500"></i>
+                    <h3>GRAPHIC DESIGN</h3>
+                    <p>Xây dựng hệ thống nhận diện thương hiệu chuyên nghiệp, nhất quán và đầy cảm hứng.Thông thạo các phần mềm thiết kế như Ai, Ps,..</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js text-yellow-400"></i>
+                    <h3>DESIGN WEBSITE</h3>
+                    <p>Thiết kế giao diện tối ưu trải nghiệm người dùng (UX/UI), hiện đại và chuẩn xu hướng. Sử dụng thành thạo HTML, CSS,... </p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-react text-blue-400"></i>
+                    <h3>CREATE CONTEN</h3>
+                    <p>" Tôi không tạo ra nội dung thu hút khách hàng, tôi tạo ra nội dung khahcs hàng đang tìm kiếm "</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-video text-purple-500"></i>
+                    <h3>Video Editing</h3>
+                    <p>Phù phép hình ảnh mượt mà cùng kỹ xảo bắt mắt, giúp thông điệp của bạn trở nên sống động và ấn tượng.</p>
+                </div>
+            </div>
+         <!-- PHẦN PHẦN MỀM BỔ SUNG -->
+<div class="mt-20">
+    <h3 class="text-xl font-bold mb-10 text-center text-slate-400 uppercase tracking-widest text-sm">Công cụ chuyên dụng</h3>
+    <div class="flex flex-wrap justify-center gap-8 md:gap-12 opacity-70">
+        <!-- Adobe Illustrator -->
+        <div class="software-icon group" title="Adobe Illustrator">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" class="w-10 h-10 grayscale group-hover:grayscale-0 transition-all duration-300" alt="Ai">
+            <span class="software-name">Ai</span>
+        </div>
+        <!-- Adobe Photoshop -->
+        <div class="software-icon group" title="Adobe Photoshop">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" class="w-10 h-10 grayscale group-hover:grayscale-0 transition-all duration-300" alt="Ps">
+            <span class="software-name">Ps</span>
+        </div>
+        <!-- Excel -->
+        <div class="software-icon group" title="Microsoft Excel">
+            <i class="fas fa-file-excel text-3xl text-slate-400 group-hover:text-green-600 transition-all duration-300"></i>
+            <span class="software-name">Excel</span>
+        </div>
+        <!-- VS Code -->
+        <div class="software-icon group" title="Visual Studio Code">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="w-10 h-10 grayscale group-hover:grayscale-0 transition-all duration-300" alt="VS Code">
+            <span class="software-name">VS Code</span>
+        </div>
+        <!-- Capcut/Video Edit -->
+        <div class="software-icon group" title="CapCut">
+            <div class="w-10 h-10 bg-slate-400 rounded-lg flex items-center justify-center group-hover:bg-black transition-all duration-300">
+                <i class="fas fa-video text-white text-xl"></i>
+            </div>
+            <span class="software-name">CapCut</span>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-8 md:px-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-4xl font-bold tracking-tight">Dự án <span class="name-highlight">Tiêu biểu</span></h2>
+                    <p class="text-slate-400 mt-2">Bạn có thể xem sản phẩm của tôi ở đây.</p>
+                </div>
+                <div class="hidden md:block h-[1px] flex-1 bg-slate-100 mx-10 mb-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="project-item group">
+    <!-- Bọc toàn bộ ảnh bằng link dẫn -->
+    <a href="https://i.pinimg.com/736x/99/f9/f9/99f9f9c97d0cb20c610f6b9ae73ebd1a.jpg" target="_blank">
+        <div class="project-img-container">
+            <img src="https://i.pinimg.com/736x/99/f9/f9/99f9f9c97d0cb20c610f6b9ae73ebd1a.jpg" alt="Dự án">
+            <div class="project-overlay">
+                <span class="view-btn">Xem chi tiết</span>
+            </div>
+        </div>
+    </a>
+    
+    <!-- Phần text bên dưới giữ nguyên hoặc cũng có thể bọc link -->
+    <div class="mt-6 flex justify-between items-center">
+        <h4 class="text-xl font-bold">Thiết kế ấn phẩm số</h4>
+        <p class="text-slate-500">Menu Mộc coffe</p>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-pink-400">2026</span>
+    </div>
+                <div class="project-item group">
+    <!-- Bọc toàn bộ ảnh bằng link dẫn -->
+    <a href="https://pin.it/5qWVTStFs" target="_blank">
+        <div class="project-img-container">
+            <img src="https://i.pinimg.com/736x/9b/b5/dd/9bb5dde816d8b656925915c3c7951ed9.jpg" alt="Dự án">
+            <div class="project-overlay">
+                <span class="view-btn">Xem chi tiết</span>
+            </div>
+        </div>
+    </a>
+    
+    <!-- Phần text bên dưới giữ nguyên hoặc cũng có thể bọc link -->
+    <div class="mt-6 flex justify-between items-center">
+        <h4 class="text-xl font-bold">Thiết kế bộ nhận diện</h4>
+        <p class="text-slate-500">Công ty nội thất NEOSPACE</p>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-pink-400">2026</span>
+    </div>
+</div>
+            </div>
+       
+    </section>
+
+   <section id="services" class="py-24 px-6 md:px-20 bg-[#0a0a0a] text-white rounded-[3rem] mx-4 my-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+            <div class="max-w-xl">
+                <h2 class="text-pink-400 text-sm font-bold uppercase tracking-[0.4em] mb-4">Dịch vụ chuyên nghiệp</h2>
+                <h3 class="text-4xl md:text-5xl font-bold">Giải pháp sáng tạo <br> cho thương hiệu của bạn</h3>
+            </div>
+            <p class="text-slate-400 max-w-xs text-sm">Kết hợp giữa tư duy thiết kế hệ thống và khả năng kể chuyện bằng hình ảnh.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Service 01 -->
+            <div class="service-card group p-8 rounded-3xl bg-[#151515] border border-white/5 hover:border-pink-500/30 transition-all duration-500">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center group-hover:bg-pink-500 transition-colors duration-500">
+                        <i class="fas fa-desktop text-pink-500 group-hover:text-white text-xl"></i>
+                    </div>
+                    <span class="text-4xl font-bold text-white/5 group-hover:text-pink-500/20 transition-colors">01</span>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Web Design</h4>
+                <p class="text-slate-400 leading-relaxed">Thiết kế website hiện đại, tối giản. Tập trung vào chuyển động mượt mà và tối ưu trải nghiệm (UX) trên mọi thiết bị.</p>
+            </div>
+
+            <!-- Service 02 -->
+            <div class="service-card group p-8 rounded-3xl bg-[#151515] border border-white/5 hover:border-purple-500/30 transition-all duration-500">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500 transition-colors duration-500">
+                        <i class="fas fa-palette text-purple-500 group-hover:text-white text-xl"></i>
+                    </div>
+                    <span class="text-4xl font-bold text-white/5 group-hover:text-purple-500/20 transition-colors">02</span>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Graphic Design</h4>
+                <p class="text-slate-400 leading-relaxed">Sáng tạo Banner, Poster và hệ thống nhận diện thương hiệu thu hút khách hàng ngay từ cái nhìn đầu tiên.</p>
+            </div>
+
+            <!-- Service 03 -->
+            <div class="service-card group p-8 rounded-3xl bg-[#151515] border border-white/5 hover:border-blue-500/30 transition-all duration-500">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500 transition-colors duration-500">
+                        <i class="fas fa-video text-blue-500 group-hover:text-white text-xl"></i>
+                    </div>
+                    <span class="text-4xl font-bold text-white/5 group-hover:text-blue-500/20 transition-colors">03</span>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Content Creation</h4>
+                <p class="text-slate-400 leading-relaxed">Sản xuất nội dung video chuyên nghiệp cho TikTok, YouTube. Biến ý tưởng thành những thước phim triệu view.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer id="contact" class="py-24 px-8 md:px-20 text-center">
+        <div class="max-w-2xl mx-auto space-y-10">
+            <h2 class="text-5xl md:text-6xl font-bold tracking-tighter">Bạn có ý tưởng? <br> Hãy <span class="accent-color italic">bắt đầu</span> nhé!</h2>
+            <p class="text-slate-500">Đừng ngần ngại liên hệ với mình qua email hoặc mạng xã hội.</p>
+            <div class="pt-6">
+                <a href="mailto:hello@alex.com" class="text-2xl font-bold border-b-2 border-pink-400 pb-2 hover:text-pink-400 transition">gne3110@gmail.com</a>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-slate-400 mt-20">© 2026 T.Anh PORTFOLIO.</p>
+        </div>
+    </footer>
+<nav class="navbar flex justify-between items-center px-8 md:px-20 py-8 fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-50">
+    <div class="logo text-2xl font-bold tracking-tighter name-highlight">T.Anh</div>
+    
+    <div class="hidden md:flex space-x-10 text-sm font-semibold uppercase tracking-widest text-slate-500">
+        <a href="#about" class="nav-link active">Về tôi</a>
+        <a href="#skills" class="nav-link">Kỹ năng</a>
+        <a href="#projects" class="nav-link">Dự án</a>
+        <a href="#services" class="nav-link">Dịch vụ</a>
+        <a href="#contact" class="nav-link">Kết nối</a>
+    </div>
+
+    <button id="menu-btn" class="md:hidden text-2xl accent-color">
+        <i class="fas fa-bars-staggered"></i>
+    </button>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] flex flex-col items-center justify-center space-y-8 text-2xl font-bold translate-x-full transition-transform duration-500">
+        <button id="close-btn" class="absolute top-8 right-8 text-3xl">&times;</button>
+        <a href="#about" class="m-link">Về tôi</a>
+        <a href="#skills" class="m-link">Kỹ năng</a>
+        <a href="#projects" class="m-link">Dự án</a>
+        <a href="#contact" class="m-link">Kết nối</a>
+    </div>
+</nav>
+
+<section class="py-20 px-8 md:px-20">
+    <div class="max-w-5xl mx-auto bg-gradient-custom rounded-[3rem] p-12 text-center text-white shadow-2xl shadow-pink-200">
+        <h3 class="text-3xl font-bold mb-4">Nhận bản tin sáng tạo</h3>
+        <p class="mb-8 opacity-90">Cập nhật những dự án mới nhất và kiến thức lập trình hàng tuần.</p>
+        <div class="flex flex-col md:flex-row gap-4 max-w-md mx-auto justify-center">
+    <!-- Nút này sẽ mở ứng dụng Email và gửi tới địa chỉ của bạn -->
+    <a href="mailto:your-email@example.com?subject=Liên hệ từ Portfolio" 
+       class="bg-slate-900 text-white px-12 py-4 rounded-full font-bold hover:bg-black transition text-center shadow-lg shadow-pink-100">
+       Gửi Email cho tôi ngay
+    </a>
+</div>
+    </div>
+</section>
+    <script src="script.js"></script>
+</body>
+</html>
+
+<script>document.addEventListener('DOMContentLoaded', () => {
+    const textElement = document.getElementById('typing-text');
+    const professions = ['Conten creater', 'Developer', 'Designer', 'Freelancer'];
+    let professionIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typeSpeed = 150;
+
+    function type() {
+        const current = professions[professionIndex];
+        
+        if (isDeleting) {
+            textElement.textContent = current.substring(0, charIndex - 1);
+            charIndex--;
+            typeSpeed = 100;
+        } else {
+            textElement.textContent = current.substring(0, charIndex + 1);
+            charIndex++;
+            typeSpeed = 200;
+        }
+
+        if (!isDeleting && charIndex === current.length) {
+            isDeleting = true;
+            typeSpeed = 2000; // Nghỉ một chút sau khi gõ xong
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            professionIndex = (professionIndex + 1) % professions.length;
+            typeSpeed = 500;
+        }
+
+        setTimeout(type, typeSpeed);
+    }
+
+    // Khởi chạy hiệu ứng
+    type();
+});
+// Thêm đoạn này vào file script.js của bạn
+document.addEventListener('DOMContentLoaded', () => {
+    const aboutText = document.getElementById('about-text');
+
+    const observerOptions = {
+        threshold: 0.2 // Khi 20% đoạn văn hiện ra thì bắt đầu chạy hiệu ứng
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Khi cuộn tới: Hiện hình, đưa về vị trí cũ
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                // Tùy chọn: Nếu muốn cuộn lên nó ẩn đi lại để hiện lại lần sau
+                // entry.target.classList.add('opacity-0', 'translate-y-10');
+                // entry.target.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+    }, observerOptions);
+
+    observer.observe(aboutText);
+});
+//# sourceURL=userscript.js
+</script>
+</body>
+</html>
